@@ -79,14 +79,6 @@ const TourCard = ({ props }) => {
                                 {post.numberOfNights} night
                             </Typography>
                         </Box>
-                        <Box sx={{ width: 1, display: 'flex', justifyContent: 'space-between', }}>
-                            <Typography fontWeight={500} fontSize={14}>
-                                Check-in:
-                            </Typography>
-                            <Typography fontWeight={400} fontSize={14}>
-                                {post.startDate}
-                            </Typography>
-                        </Box>
                         <Box sx={{ width: 1, display: 'flex', justifyContent: 'space-between' }}>
                             <Typography fontWeight={500} fontSize={14}>
                                 Check-out:

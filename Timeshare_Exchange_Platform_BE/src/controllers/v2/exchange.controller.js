@@ -202,7 +202,7 @@ class ExchangeController {
     async DeleteMyExchangeRequest(req, res, next) {
         try {
             const { exchangeId } = req.params;
-    
+
             const deletedExchange = await exchangeServices.DeleteMyExchangeRequest(exchangeId);
             res.status(StatusCodes.OK).json({
                 status: {
@@ -218,6 +218,28 @@ class ExchangeController {
                     code: res.statusCode,
                     message: 'Delete failed'
                 }
+            });
+        }
+    }
+
+    async GetExchangeStats(req, res, next) {
+        try {
+            const { timeshareId } = req.params;
+            const stats = await exchangeServices.GetExchangeStats(timeshareId);
+            res.status(StatusCodes.OK).json({
+                status: {
+                    code: res.statusCode,
+                    message: 'Exchange statistics retrieved'
+                },
+                data: stats
+            });
+        } catch (error) {
+            res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+                status: {
+                    code: res.statusCode,
+                    message: 'Error retrieving stats'
+                },
+                data: null
             });
         }
     }

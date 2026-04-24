@@ -12,6 +12,7 @@ router.get('/:exchangeId', exchangeRouter.GetExchangeById);
 router.get('/of-user/:userId', exchangeRouter.GetExchangeOfUser)
 router.put('/canceled/:exchangeId', exchangeRouter.CancelMyExchangeRequest);
 router.delete('/:exchangeId', exchangeRouter.DeleteMyExchangeRequest);
+router.get('/stats/:timeshareId', exchangeRouter.GetExchangeStats);
 
 
 module.exports = router;

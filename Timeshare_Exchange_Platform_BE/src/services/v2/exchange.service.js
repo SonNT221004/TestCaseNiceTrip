@@ -54,8 +54,6 @@ class ExchangeService {
                 address,
             };
 
-            emailService.SendRequestExchange(to, timeshare, count, countExchange, countRent);
-    
             const exchange = await ExchangeModel({ ...exchangeData });
             return exchange.save().catch(); 
             
@@ -229,8 +227,16 @@ class ExchangeService {
         const deleteExchange = await ExchangeModel.delete({_id: exchangeId})
         return deleteExchange;
     }
-    
-   
+
+    async GetExchangeStats(timeshareId) {
+        const total = await ExchangeModel.countDocuments({ timeshareId: timeshareId });
+        const completed = await ExchangeModel.countDocuments({ timeshareId: timeshareId, status: 'Completed' });
+        const canceled = await ExchangeModel.countDocuments({ timeshareId: timeshareId, status: 'Canceled' });
+        const pending = await ExchangeModel.countDocuments({ timeshareId: timeshareId, status: 'Agreement phase' });
+        const expired = await ExchangeModel.countDocuments({ timeshareId: timeshareId, status: 'Expired' });
+        return { timeshareId, total, completed, canceled, pending, expired };
+    }
+
 }
 
 async function checkAndUpdateExchangesStatus() {

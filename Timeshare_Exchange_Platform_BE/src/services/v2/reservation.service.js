@@ -44,7 +44,14 @@ class ReservationService {
             if (existingReservation) {
                 throw new Error('You have reserved this timeshare before. Go to My Orders to check it.');
             }
+
+            // PRE-2: The timeshare must be available for renting (is_bookable = true)
+            // const timeshare = await TimeshareModel.findById(timeshareId);
+            // if (!timeshare || !timeshare.is_bookable) {
+            //     throw new Error('This timeshare is not available for renting.');
+            // }
             // Create a new reservation instance
+            const loyaltyPointsEarned = Math.floor(amount / 10);
             const newReservation = new ReservationModel({
                 userId,
                 timeshareId,
@@ -54,6 +61,7 @@ class ReservationService {
                 email,
                 address,
                 amount,
+                loyaltyPointsEarned,
                 type: type,
                 isPaid: false,
             });

@@ -63,6 +63,10 @@ const reservationSchema = new Schema({
             type: Number,
             required: true
         },
+        loyaltyPointsEarned: {
+            type: Number,
+            default: 0,
+        },
         isPaid: {
             type: Boolean,
             default: false

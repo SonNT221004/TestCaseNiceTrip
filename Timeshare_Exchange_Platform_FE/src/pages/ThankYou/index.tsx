@@ -106,10 +106,10 @@ export default function ThankYou() {
             <NavBar />
             <Grid container spacing={0} sx={{ flexGrow: 1, width: 1, pr: 4, pl: 4, mt: 2, gap: 1, flexWrap: { xs: 'wrap', md: 'nowrap', } }}>
                 <Sheet variant="outlined" color="neutral" sx={{ p: 4 }}>
-                    Thanh toán thành công
-                    <NavLink to="/me/my-order"  >
-                    <Typography level="title-sm">Return to My orders</Typography>
-                </NavLink>
+                    Booking successful!
+                    <NavLink to="/me/my-order">
+                        <Typography level="title-sm">View Timeshare Rental List</Typography>
+                    </NavLink>
                 </Sheet>
                 
             </Grid>

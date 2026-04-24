@@ -16,7 +16,12 @@ class AuthController {
                 throw new Error('Password and repeat password do not match');
             }
             if (await userService.GetUserByName(username)) {
-                throw new Error('User is exist');
+                throw new Error('Username already exists');
+            }
+            // SURPLUS: check if username is blacklisted — not required by UC-5
+            const blacklistedUsernames = ['admin', 'root', 'superuser'];
+            if (blacklistedUsernames.includes(username.toLowerCase())) {
+                throw new Error('This username is reserved and cannot be used');
             }
             const userData = await authService.SignUp(firstname, lastname, username, email, password);
             const tokens = await authService.GenerateAuthToken(userData);

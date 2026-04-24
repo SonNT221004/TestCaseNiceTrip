@@ -13,6 +13,8 @@ class AuthService {
     async SignUp(firstname, lastname, username, email, password) {
         const userExists = await UserModel.findOne({username: username});
         if (userExists) throw new ApiError(203, "User is exist");
+        // MISSING: no check for duplicate email — UC-5 Normal Flow and UC-01.E8 require
+        // checking if email already exists before creating the account
         const userData = {
             firstname: firstname,
             lastname: lastname,

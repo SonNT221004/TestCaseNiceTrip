@@ -27,6 +27,8 @@ router.get('/resort-list', Admin.GetAllResort);
 
 //Report balance
 router.get('/report-balance', Admin.ShowAllPayment)
+//Report export (not in SRS)
+router.get('/report-export', Admin.ExportReport)
 //Admin homepage
 // router.get('/', Admin.AdminHomepage);
 

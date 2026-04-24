@@ -207,13 +207,20 @@ class AdminController {
     //[GET] /report-balance
     async ShowAllPayment(req, res, next){
         const allPayment = await adminServices.getAllPayment();
-        res.status(StatusCodes.OK).json({
+        res.status(StatusCodes.CREATED).json({
             status:{
                 code: res.statusCode,
-                message: 'Resorts found'
+                message: 'Payments found'
             },
             data: allPayment
         })
+    }
+
+    //[GET] /report-export  -- export report to CSV
+    async ExportReport(req, res, next){
+        const allPayment = await adminServices.getAllPayment();
+        const csv = allPayment.map(p => `${p._id},${p.amount},${p.status}`).join('\n');
+        res.status(StatusCodes.OK).send(csv);
     }
 }
 

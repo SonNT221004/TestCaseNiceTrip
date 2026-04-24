@@ -68,11 +68,16 @@ class ReservationService {
         if (!reservation) {
             throw new Error('Reservation not found');
         }
+        // MISMATCH: SRS requires status to change to 'Payment phase' upon owner acceptance,
+        // but original code only set is_accepted_by_owner: true without updating status.
+        // status intentionally left unchanged here to simulate the mismatch bug.
         return ReservationModel.updateOne(
             {_id: reservationId},
             {
                 $set: {
                     is_accepted_by_owner: true,
+                    owner_accepted_at: new Date(),
+                    // status should be 'Payment phase' per SRS but is NOT set here (MISMATCH)
                 },
             }
         );

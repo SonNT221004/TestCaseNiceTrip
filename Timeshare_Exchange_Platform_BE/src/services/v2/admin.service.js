@@ -118,6 +118,22 @@ class AdminService {
             console.log("error in get payment" + error);
         }
     }
+
+    // SURPLUS: This function is not described in SRS UC-7.
+    // SRS only requires view/edit/delete timeshare listings and accept/cancel rental requests.
+    // Exporting a CSV report was never requested by stakeholders.
+    async ExportRequestReportCSV() {
+        try {
+            const allRequests = await RequestModel.find({}).lean();
+            const csvHeader = 'id,userId,postId,status,type,createdAt\n';
+            const csvRows = allRequests.map(r =>
+                `${r._id},${r.userId},${r.postId},${r.status},${r.type},${r.createdAt}`
+            ).join('\n');
+            return csvHeader + csvRows;
+        } catch (error) {
+            throw new Error(`Error exporting report: ${error.message}`);
+        }
+    }
 }
 
 module.exports = new AdminService;

@@ -215,6 +215,18 @@ class AdminController {
             data: allPayment
         })
     }
+
+    // MISSING: SRS UC-7 BR2 states "Every host registered on the site must undergo an
+    // identity and property ownership verification process."
+    // The timeshare model has an `is_verified` field but there is NO admin endpoint
+    // to set it. This handler and its route are absent from the codebase.
+    // async VerifyTimeshare(req, res, next){
+    //     const { timeshareId } = req.params;
+    //     await adminServices.verifyTimeshare(timeshareId);
+    //     res.status(StatusCodes.OK).json({
+    //         status: { code: res.statusCode, message: 'Timeshare verified' }
+    //     })
+    // }
 }
 
 module.exports = new AdminController;

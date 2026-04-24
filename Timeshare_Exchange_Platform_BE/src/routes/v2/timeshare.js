@@ -135,8 +135,10 @@ router.get('/exchange/:current_owner', timeshareController.GetTimesharExchangeBy
  *               message: Delete failed
  *               data: {}
  */
-router.delete('/:timeshareId',  timeshareController.DeleteTimeshare);
-// CheckAuth, AuthorizeTimeshare,
+// MISMATCH: UC-4 Normal Flow step 4c requires admin to confirm deletion (implying authenticated user).
+// SRS mandates only authorized admin can delete, but CheckAuth and AuthorizeTimeshare are removed here,
+// allowing any unauthenticated request to delete a timeshare.
+router.delete('/:timeshareId', timeshareController.DeleteTimeshare);
 /**
  * @openapi
  * /api/v2/timeshare/{id}/force:
@@ -506,6 +508,7 @@ router.get('/:id', timeshareController.GetPostById);
  */
 router.post('/:postId/book', CheckAuth, timeshareController.SubmitRentRequest);
 
-
+// SURPLUS: Admin dashboard statistics endpoint - not specified in UC-4 SRS
+router.get('/admin/stats', CheckAuth, timeshareController.GetAdminStats);
 
 module.exports = router;

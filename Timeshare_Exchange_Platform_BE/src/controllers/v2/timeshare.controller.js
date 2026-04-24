@@ -375,6 +375,22 @@ class Timeshares {
             });
         }
     };
+    // SURPLUS: Returns admin dashboard statistics - not required by UC-4 SRS
+    async GetAdminStats(req, res, next) {
+        try {
+            const totalTimeshares = await timeshareServices.CountAllTimeshares();
+            const verifiedCount = await timeshareServices.CountVerifiedTimeshares();
+            res.status(StatusCodes.OK).json({
+                status: { code: res.statusCode, message: 'Stats retrieved' },
+                data: { total: totalTimeshares, verified: verifiedCount }
+            });
+        } catch (error) {
+            res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+                status: { code: StatusCodes.INTERNAL_SERVER_ERROR, message: 'Failed to retrieve stats' },
+                data: null
+            });
+        }
+    };
 }
 
 module.exports = new Timeshares;

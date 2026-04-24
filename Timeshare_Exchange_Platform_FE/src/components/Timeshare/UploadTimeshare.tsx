@@ -91,6 +91,8 @@ export default function MyProfile() {
             if (!formData.get(`price`)) {
             throw Error(`price required`)
         }
+            // MISSING: UC-4 Alternative Flow 4.1-4.3 requires validation that start_date and end_date
+            // are provided before saving. This check is absent - user can submit without selecting dates.
             imageFiles.forEach((file, index) => {
                 formData.append('imageFiles', file);
             });
